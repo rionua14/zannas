@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Natal Wir(Zannas) 🎄</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom, #b30000, #006400);
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+/* SLIDE */
+.slide {
+    display: none;
+    height: 100vh;
+    padding: 40px;
+}
+
+.active {
+    display: block;
+}
+
+/* TOMBOL */
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 20px;
+    background: gold;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* FOTO */
+img {
+    width: 200px;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 0 20px white;
+}
+
+/* SALJU */
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 1em;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDE 1 -->
+<div class="slide active">
+    <h1>🎄 Selamat Natal Wirrr(Zannas) 🎄</h1>
+    <p>Untuk kamu yang spesial bangettttt ✨</p>
+	<class="slide">
+    <h2>📸 Rilll Banget inihhhh</h2>
+    <p>AMAZINGGGGGGG</p>
+    <img src="ges.jpeg" alt="Jannas">
+</div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide">
+    <h2>💌 Surat Natal</h2>
+    <p>
+        Semoga Natal ini membawa damai, sukacita,  
+        dan kebahagiaan dalam setiap langkah lu wir anjay.  
+        Terima kasih sudah menjadi teman yang baik dan sangat banyak membantu.
+        Semoga lu jadi orang paling Gudlukinh sejagat raya, semoga lu medapatkan
+	    apa yang lu inginkan selama ini. Bila dibikin statistika aja nih ye, gua
+		kasih lu peringkat nomor satu sebagai cewe spek pemimpinn paling top 1...💖 
+		THANKSSS BANGET WIR ANJAYYYYYY
+    </p>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide">
+    <h2>🎁 Fun Fact Tentang WIRRRRR</h2>
+    <ul style="list-style:none;">
+        <li>✨ Selalu bikin suasana jadi lebih ceria(Bocah Random)</li>
+        <li>🎄 Baik hati dan pendengar yang baik(Curahan hati anak bangsa)</li>
+        <li>💫 Teman yang sulit ditebak!!!!</li>
+		<li>✨ The most GORGEOUS Girl I ever see( TRUEEEEE )</li>
+        <li>🎄 Kawan baik bagi manusia purba seperti gua inih :)</li>
+		<class="slide">
+    <h2>📸</h2>
+    <p>Perawakan manusia gua</p>
+    <img src="mariki.jpeg" alt="Jannas">
+		
+    </ul>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide">
+    <h2>📸 Foto Kamu</h2>
+    <p>Kenangan kecil tapi berarti ❤️</p>
+    <img src="Jannas.jpeg" alt="Jannas">
+</div>
+
+<!-- NAVIGASI -->
+<div style="position:fixed; bottom:20px; width:100%;">
+    <button onclick="prevSlide()">⬅ Sebelumnya</button>
+    <button onclick="nextSlide()">Selanjutnya ➡</button>
+</div>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+function showSlide(i) {
+    slides.forEach(slide => slide.classList.remove("active"));
+    slides[i].classList.add("active");
+}
+
+function nextSlide() {
+    index = (index + 1) % slides.length;
+    showSlide(index);
+}
+
+function prevSlide() {
+    index = (index - 1 + slides.length) % slides.length;
+    showSlide(index);
+}
+
+/* EFEK SALJU */
+function createSnow() {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(snow);
+
+    setTimeout(() => {
+        snow.remove();
+    }, 5000);
+}
+
+setInterval(createSnow, 200);
+</script>
+
+</body>
+</html>
